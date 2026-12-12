@@ -1,0 +1,368 @@
+/* =========================================================
+   Portfolio styles: cobalt + gold on white, bold outlines
+   ========================================================= */
+
+:root {
+  --ink: #0b1633;
+  --cobalt: #1458ed;
+  --cobalt-dark: #0e45c0;
+  --gold: #ffc233;
+  --tint: #eef3ff;
+  --muted: #3f4a68;
+  --gutter: max(20px, calc((100% - 1040px) / 2));
+  --display: "Syne", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  accent-color: var(--cobalt);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+section {
+  padding: 64px var(--gutter);
+  scroll-margin-top: 72px;
+}
+
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 14px var(--gutter);
+  background: #ffffff;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 3px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--cobalt);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--cobalt);
+  color: #ffffff;
+  padding: 14px 28px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  justify-items: start;
+  padding-top: 48px;
+  padding-bottom: 64px;
+  background: var(--tint);
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero h2 {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.profile-photo {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--gold);
+}
+
+/* ---------- About ---------- */
+.about p {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  background: var(--tint);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-card {
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-weight: 700;
+}
+
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 24px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--gold);
+}
+
+.project-card h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.project-card p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.project-card a {
+  display: inline-block;
+  color: var(--cobalt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.project-card a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Hire me ---------- */
+.hire-me {
+  background: var(--cobalt);
+  color: #ffffff;
+  border-top: 2px solid var(--ink);
+}
+
+.hire-me h2 {
+  color: #ffffff;
+}
+
+.hire-me p {
+  max-width: 52ch;
+  margin: 0 0 24px;
+  font-size: 1.15rem;
+  color: #e3ebff;
+}
+
+.hire-me .btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--ink);
+  color: #c9d3ec;
+  padding: 48px var(--gutter) 110px;
+}
+
+footer h2 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+footer p {
+  margin: 0 0 20px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 28px;
+}
+
+.socials a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.socials a:hover {
+  color: var(--gold);
+}
+
+footer p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #9fb0d6;
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  background: #128c4a;
+  color: #ffffff;
+  padding: 14px 24px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.whatsapp-float:hover {
+  background: #0e7a40;
+  transform: translateY(-2px);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Wider screens: photo on the right, sticky header ---------- */
+@media (min-width: 800px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+  }
+
+  .hero {
+    grid-template-columns: 1.3fr 0.7fr;
+    column-gap: 56px;
+    align-items: center;
+    padding-top: 72px;
+    padding-bottom: 88px;
+  }
+
+  .hero h2 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .hero .btn {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .profile-photo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    max-width: 340px;
+    border-radius: 32px;
+    box-shadow: 14px 14px 0 var(--gold);
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
